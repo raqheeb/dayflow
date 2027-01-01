@@ -12,6 +12,7 @@ venv/
 dist/
 build/
 .next/
+.vercel/
 coverage/
 
 # IDE and OS

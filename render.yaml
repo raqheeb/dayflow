@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: dayflow-workforce-api
+    runtime: python
+    plan: 0.5c-512mb
+    region: singapore
+    buildCommand: pip install -r backend/requirements.lock
+    startCommand: uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    disk:
+      name: dayflow-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DAYFLOW_DB
+        value: /var/data/dayflow.sqlite3
+      - key: DAYFLOW_SECURE_COOKIES
+        value: "1"
+      - key: DAYFLOW_DEMO_SWITCH
+        value: "1"
+      - key: DAYFLOW_DEMO_PASSWORD
+        generateValue: true
+      - key: DAYFLOW_LLM_MODE
+        value: "off"
+      - key: DAYFLOW_ALLOWED_ORIGINS
+        sync: false

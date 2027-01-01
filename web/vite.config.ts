@@ -9,7 +9,18 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 // The Dayflow FastAPI backend serves /api; the proxy keeps the session cookie same-origin.
 const API = process.env["DAYFLOW_API"] ?? "http://127.0.0.1:8000";
 
+// Public URL of the Render service in render.yaml. Must be a host you own: session cookies go to it.
+const RENDER_API = "https://dayflow-workforce-api.onrender.com";
+
+// On Vercel, Nitro compiles this proxy rule to an edge rewrite placed before its catch-all route.
+// Kept as a named object because the wrapper's types omit routeRules, though it passes them through.
+const vercelNitro = {
+  preset: "vercel",
+  routeRules: { "/api/**": { proxy: `${RENDER_API}/api/**` } },
+};
+
 export default defineConfig({
+  ...(process.env["VERCEL"] ? { nitro: vercelNitro } : {}),
   vite: {
     server: {
       proxy: {
