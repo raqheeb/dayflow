@@ -143,6 +143,8 @@ staffing rules, maker-checker approval) and **TaskForge**. Rules are enforced in
 
 Requirements: Python 3.11+, Node 22+, npm.
 
+For deployment, see the [Vercel + Render guide](docs/deploy-vercel.md).
+
 ```bash
 git clone https://github.com/ketanram-am/dayflow.git
 cd dayflow
